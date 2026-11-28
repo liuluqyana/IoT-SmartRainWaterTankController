@@ -1,62 +1,71 @@
-# Smart Rainwater Tank Controller
+# Smart Rain Water Tank Controller
 
-## Struktur proyek
+### Sistem Monitoring dan Pengendalian Penampungan Air Hujan Berbasis IoT
 
-```text
-Smart_Rainwater_Tank_Controller/
-├── app.py                         # Backend Flask: API dan logika AUTO/MANUAL
-├── templates/
-│   └── index.html                 # Struktur dashboard 2 tangki
-├── static/
-│   ├── style.css                  # Warna, ilustrasi, gelombang, gelembung
-│   └── script.js                  # Polling status dan tombol kontrol
-├── esp32/
-│   └── smart_tank_esp32.ino       # Firmware dari file .ino pengguna
-├── tests/
-│   └── test_logic.py              # Uji logika dan endpoint
-└── requirements.txt
-```
+Smart Rain Water Tank Controller merupakan proyek Internet of Things (IoT) yang dirancang untuk memantau ketinggian air dan mengontrol distribusi air pada dua tangki penampungan secara otomatis maupun manual.
 
-## Menjalankan (Windows PowerShell)
+Sistem ini mengintegrasikan mikrokontroler **ESP32**, sensor ultrasonik **HC-SR04**, relay, dan solenoid valve dengan **Flask Web Server** serta **Blynk Cloud** untuk monitoring secara real-time.
 
-1. Ekstrak ZIP, buka terminal di folder yang berisi `app.py`.
-2. Jalankan `python -m pip install -r requirements.txt`.
-3. Set token Blynk (jika ingin cloud):
-   ```powershell
-   $env:BLYNK_AUTH_TOKEN="ISI_TOKEN_PERANGKAT_BLYNK"
-   $env:BLYNK_HOST="blynk.cloud"
-   ```
-4. Jalankan `python app.py`.
-5. Buka `http://127.0.0.1:5000/`.
+## Fitur Utama
 
-## ESP32
+- Monitoring ketinggian, persentase, dan estimasi volume air pada dua tangki.
+- Pengendalian dua solenoid valve menggunakan relay.
+- Mode pengoperasian otomatis dan manual.
+- Peringatan ketika ketinggian air mencapai 80%.
+- Pengalihan atau penghentian aliran ketika mencapai batas 90%.
+- Dashboard monitoring berbasis web menggunakan Flask.
+- Integrasi Blynk Cloud untuk monitoring dan kontrol.
+- Komunikasi ESP32 dan Flask menggunakan REST API.
 
-- Kode `.ino` berada di `esp32/smart_tank_esp32.ino`.
-- Isi `WIFI_PASS` dengan sandi WiFi sendiri (disengaja tidak disertakan di ZIP).
-- SSID disalin dari file sumber yang diberikan; ganti jika berubah.
-- Cocokkan `SERVER_URL` dengan IPv4 laptop terkini (cek `ipconfig`).
-- Firmware terlampir adalah *salinan sketch pengguna*; bukan firmware baru yang disinkron ulang dengan backend.
-- USB masih dipakai untuk upload, daya, dan Serial Monitor; komunikasi Flask pada sketch ini menggunakan WiFi HTTP.
+## Teknologi dan Komponen
 
-## Dashboard
+### Hardware
 
-- `templates/index.html`: ilustrasi 2 tangki dan informasi status.
-- `static/style.css`: animasi gelombang, gelembung ketika valve mengisi, kenaikan air halus, warna normal/80%/90%.
-- `static/script.js`: membaca `/api/status` setiap 2 detik; tombol mengirim ke `/api/control`.
-- Semua perubahan layout bisa dilakukan tanpa menyentuh fungsi pengendalian dalam `app.py`.
+- ESP32
+- 2 sensor ultrasonik HC-SR04
+- Relay 2 channel
+- 2 solenoid valve
+- 2 tangki penampungan
+- Selang dan T-connector
 
-## Endpoint (tidak diganti)
+### Software
 
-- `POST /api/data`: menerima `{"d1":10,"d2":10}` dan mengembalikan `{"valve1":1,"valve2":0}` pada mode AUTO dengan sensor valid.
-- `GET /api/status`: menyediakan data dashboard.
-- `POST /api/control`: menerima nilai `mode`, `m1`, atau `m2` (0/1).
+- Arduino IDE (C++)
+- Python Flask
+- HTML, CSS, JavaScript
+- Blynk Cloud
+- REST API
 
-## Blynk datastream (sesuai backend)
+## Cara Kerja Sistem
 
-V0 persen T1; V1 persen T2; V2 mode; V3/V4 manual; V5/V6 status valve; V7 teks status; V8/V9 volume.
+1. Sensor ultrasonik membaca ketinggian air pada masing-masing tangki.
+2. ESP32 mengirimkan data sensor ke server Flask melalui REST API.
+3. Flask memproses data berdasarkan mode pengoperasian dan batas ketinggian air.
+4. Pada mode otomatis, sistem memprioritaskan pengisian Tangki 1.
+5. Ketika Tangki 1 mencapai 90%, aliran dialihkan menuju Tangki 2 apabila kapasitasnya masih tersedia.
+6. Pengisian dihentikan ketika tangki mencapai batas yang ditentukan.
+7. Informasi ketinggian air dan status valve ditampilkan melalui dashboard web dan Blynk Cloud.
 
-## Tes
+## Monitoring Sistem
 
-`python -m unittest discover -s tests -v`
+Dashboard menampilkan informasi berikut:
 
-**Keselamatan:** Untuk pengujian logic/relay awal, lepaskan adaptor solenoid. Jangan mengandalkan firmware saja sebagai perlindungan luapan; gunakan pengaman fisik dan kalibrasi jarak sensor ke dasar.
+- Persentase air pada kedua tangki.
+- Ketinggian air dalam sentimeter.
+- Estimasi volume air.
+- Status sensor dan solenoid valve.
+- Mode pengoperasian otomatis atau manual.
+
+## Anggota Kelompok
+
+| Nama | NIM |
+|---|---|
+| Anindya Bintarti | 123240197 |
+| Alya Choirunnisa | 12320213 |
+| Liu Luqyana | 12340223 |
+
+## Informasi Proyek
+
+**Mata Kuliah:** Internet of Things (IoT)  
+**Program Studi:** Informatika  
+**Universitas:** UPN “Veteran” Yogyakarta

@@ -61,7 +61,7 @@ Dashboard menampilkan informasi berikut:
 | Nama | NIM |
 |---|---|
 | Anindya Bintarti | 123240197 |
-| Alya Choirunnisa | 12320213 |
+| Alya Choirunnisa | 123240213 |
 | Liu Luqyana | 12340223 |
 
 ## Informasi Proyek
